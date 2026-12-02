@@ -2,7 +2,11 @@
 
 ## Overview
 
-An Excel dashboard for exploring the supplied Amazon India order dataset by year. The **Dashboard** sheet combines KPI cards, monthly sales and profit trends, category, order-status, payment, fulfillment, product, and shipping-state views. The year filter is an interactive dropdown; changing it updates the KPIs, charts, and top-10 rankings.
+**Student:** Tejaswi | **Tool used:** Microsoft Excel (.xlsx), with Codex assistance
+
+This dashboard gives a non-technical sales manager one place to review Amazon India sales, profit, orders, and customer outcomes. It is designed to answer whether performance is changing over time and which categories, products, order statuses, payment methods, fulfillment paths, and states contribute to recorded results. The page includes monthly sales/profit charts, category and status summaries, payment and fulfillment sales/profit, top products, and state sales/profit/orders.
+
+**Repository:** [amazon-india-sales-dashboard](https://github.com/tjha2906-sudo/amazon-india-sales-dashboard)
 
 ## Dataset
 
@@ -10,15 +14,17 @@ An Excel dashboard for exploring the supplied Amazon India order dataset by year
 - Records: 10,000 order rows and 13 original fields
 - Date coverage: 2024-01-01 to 2026-08-30
 - Unique order IDs: 10,000
+- The dashboard brief asks for overall results, category/product performance, order outcomes, and payment/fulfillment/geographic performance.
 - Sales/profit values are in Indian rupees (INR); chart values use ₹ crore (₹1 crore = ₹10,000,000)
 
 ## Data preparation
 
 - The original rows and all 13 source fields are preserved in the included source file and copied into the workbook's **Data** sheet.
-- No rows were removed. The source has 0 duplicate order IDs.
+- Checked all 13 source fields: 0 blank cells total (Order_ID: 0; Order_Date: 0; Category: 0; Product: 0; Quantity: 0; Unit_Price_INR: 0; Discount_Pct: 0; Total_Sales_INR: 0; Profit_INR: 0; Payment_Method: 0; Fulfillment: 0; Order_Status: 0; Ship_State: 0). No rows were removed, and the source has 0 duplicate order IDs.
+- Source numeric fields are Quantity, Unit_Price_INR, Discount_Pct, Total_Sales_INR, Profit_INR. Source text fields are Order_ID, Order_Date, Category, Product, Payment_Method, Fulfillment, Order_Status, Ship_State. **Order_Date** is ISO-formatted text in the supplied file and remains unchanged.
 - The workbook Data sheet adds **Year_Helper** and **Month_Helper** columns derived from the source's ISO date text so the year filter and month grouping can calculate.
 - Amounts are not converted to another currency. Dates are kept as supplied; 2026 contains data only through 2026-08-30.
-- Values for returned and cancelled orders are reported as supplied. No refund, recovery, or reversal fields are present.
+- Returned and cancelled rows remain in the dataset and in recorded sales/profit totals because the source supplies those amounts and has no refund, recovery, or reversal fields. Return and cancellation rates are status counts, not confirmed revenue-loss rates.
 
 ## KPI definitions
 
@@ -40,24 +46,24 @@ An Excel dashboard for exploring the supplied Amazon India order dataset by year
 ## Key findings
 
 1. The file records **₹15.58 Cr** in sales and **₹3.32 Cr** in profit across 10,000 orders. Average recorded sales are ₹15,578.99 per order, and recorded profit margin is 21.29%.
-2. **Electronics & Mobiles** is the largest category by recorded sales at ₹12.36 Cr (79.32% of total sales). Its recorded profit is ₹2.63 Cr.
-3. 485 orders are marked Returned (4.85%), and 500 are marked Cancelled (5.00%).
+2. **Electronics & Mobiles** is the largest category by recorded sales at ₹12.36 Cr (79.32% of total sales). Its recorded profit is ₹2.63 Cr, so category margin should be checked alongside its revenue share.
+3. 485 orders are marked Returned (4.85%), and 500 are marked Cancelled (5.00%). Together, those statuses affect 9.85% of orders; the data does not establish their financial loss.
 4. **Maharashtra** leads shipping states by recorded sales at ₹2.96 Cr (18.97% of total sales).
-5. The 10 highest-selling products over the full dataset account for 90.85% of recorded sales. The dashboard recalculates the product ranking for the selected year.
+5. The 10 highest-selling products over the full dataset account for 90.85% of recorded sales, indicating substantial sales concentration in the top products.
 
 ## Recommendations
 
-1. Review returned and cancelled orders by category, product, state, payment method, and fulfillment path; investigate the segments with the highest rates before changing policy.
-2. Protect profit as sales grow in the leading category by reviewing category-level profit and margin alongside sales, rather than prioritizing revenue alone.
-3. Compare payment and fulfillment patterns across years, then validate operational changes against returned/cancelled rates and recorded profit.
+1. Review returned and cancelled orders by category, product, state, payment method, and fulfillment path; investigate the segments with the highest counts and rates before changing policy.
+2. Track category profit and margin alongside sales and units before increasing investment in the leading category.
+3. Protect availability for top-selling products while testing alternatives, then compare sales mix and recorded profit across years.
 
-These findings and recommendations are a draft interpretation of the supplied data. Review and personalize them so you can explain the reasoning in your own words.
+The findings and recommendations are a data-backed draft. The submission guide requires the student's interpretation to reflect their own understanding, so review and rewrite these points in your own words before submitting.
 
 ## How to use the dashboard
 
 1. Open **dashboard/Amazon_India_Dashboard.xlsx** and start on the **Dashboard** sheet.
 2. Change the **YEAR FILTER** dropdown in cell **C6** to **All**, **2024**, **2025**, or **2026**.
-3. The KPI cards, charts, and top-10 product/state lists update for that view. In **All**, monthly charts compare the same calendar months across 2024, 2025, and 2026; 2026 is year-to-date.
+3. The KPI cards, charts, and category, payment, fulfillment, state, and product summaries update for that view. In **All**, monthly charts compare the same calendar months across 2024, 2025, and 2026; 2026 is year-to-date.
 4. Use the **Build** sheet to inspect formulas and rankings. The **Data** sheet contains the imported fields plus the two documented helper columns.
 
 ## Limitations
@@ -66,7 +72,7 @@ These findings and recommendations are a draft interpretation of the supplied da
 - Recorded profit is the source's supplied **Profit_INR** field. The workbook has no underlying cost breakdown with which to audit it.
 - The 2026 period is partial, ending 2026-08-30. Compare it with full years cautiously.
 - State performance uses **Ship_State**; it does not establish customer demand or delivery quality by itself.
-- The year control is a formula-linked Excel dropdown filter; it is not a PivotTable slicer object.
+- The year control is a formula-linked Excel dropdown filter. It updates the linked dashboard outputs, but it is not a native PivotTable slicer object.
 
 ## Files
 
