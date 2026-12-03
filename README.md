@@ -22,7 +22,7 @@ This dashboard gives a non-technical sales manager one place to review Amazon In
 - The original rows and all 13 source fields are preserved in the included source file and copied into the workbook's **Data** sheet.
 - Checked all 13 source fields: 0 blank cells total (Order_ID: 0; Order_Date: 0; Category: 0; Product: 0; Quantity: 0; Unit_Price_INR: 0; Discount_Pct: 0; Total_Sales_INR: 0; Profit_INR: 0; Payment_Method: 0; Fulfillment: 0; Order_Status: 0; Ship_State: 0). No rows were removed, and the source has 0 duplicate order IDs.
 - Source numeric fields are Quantity, Unit_Price_INR, Discount_Pct, Total_Sales_INR, Profit_INR. Source text fields are Order_ID, Order_Date, Category, Product, Payment_Method, Fulfillment, Order_Status, Ship_State. **Order_Date** is ISO-formatted text in the supplied file and remains unchanged.
-- The workbook Data sheet adds **Year_Helper** and **Month_Helper** columns derived from the source's ISO date text so the year filter and month grouping can calculate.
+- The workbook Data sheet adds **Year** and **Month** fields derived from the ISO date text and a **Visible_Row** helper. The helper lets summary formulas recalculate when the Excel table slicer filters rows.
 - Amounts are not converted to another currency. Dates are kept as supplied; 2026 contains data only through 2026-08-30.
 - Returned and cancelled rows remain in the dataset and in recorded sales/profit totals because the source supplies those amounts and has no refund, recovery, or reversal fields. Return and cancellation rates are status counts, not confirmed revenue-loss rates.
 
@@ -62,9 +62,9 @@ The findings and recommendations are a data-backed draft. The submission guide r
 ## How to use the dashboard
 
 1. Open **dashboard/Amazon_India_Dashboard.xlsx** and start on the **Dashboard** sheet.
-2. Change the **YEAR FILTER** dropdown in cell **C6** to **All**, **2024**, **2025**, or **2026**.
-3. The KPI cards, charts, and category, payment, fulfillment, state, and product summaries update for that view. In **All**, monthly charts compare the same calendar months across 2024, 2025, and 2026; 2026 is year-to-date.
-4. Use the **Build** sheet to inspect formulas and rankings. The **Data** sheet contains the imported fields plus the two documented helper columns.
+2. Use the **Year** slicer near the top of the Dashboard sheet to select **2024**, **2025**, or **2026**. Use the slicer's clear-filter icon to return to all years; multiple selections are supported.
+3. The KPI cards, charts, category, payment, fulfillment, state, and product summaries update from the rows visible after filtering. In all-years view, monthly charts compare the same calendar months across 2024, 2025, and 2026; 2026 is year-to-date.
+4. Use the **Build** sheet to inspect formulas and rankings. The **Data** sheet contains the original fields plus the documented Year, Month, and Visible_Row helpers.
 
 ## Limitations
 
@@ -72,7 +72,7 @@ The findings and recommendations are a data-backed draft. The submission guide r
 - Recorded profit is the source's supplied **Profit_INR** field. The workbook has no underlying cost breakdown with which to audit it.
 - The 2026 period is partial, ending 2026-08-30. Compare it with full years cautiously.
 - State performance uses **Ship_State**; it does not establish customer demand or delivery quality by itself.
-- The year control is a formula-linked Excel dropdown filter. It updates the linked dashboard outputs, but it is not a native PivotTable slicer object.
+- The Year slicer filters the Excel table on the Data sheet. Linked formulas use the Visible_Row helper to follow that filter.
 
 ## Files
 
