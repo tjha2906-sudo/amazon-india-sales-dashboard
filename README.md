@@ -45,19 +45,19 @@ This dashboard gives a non-technical sales manager one place to review Amazon In
 
 ## Key findings
 
-1. The file records **₹15.58 Cr** in sales and **₹3.32 Cr** in profit across 10,000 orders. Average recorded sales are ₹15,578.99 per order, and recorded profit margin is 21.29%.
-2. **Electronics & Mobiles** is the largest category by recorded sales at ₹12.36 Cr (79.32% of total sales). Its recorded profit is ₹2.63 Cr, so category margin should be checked alongside its revenue share.
-3. 485 orders are marked Returned (4.85%), and 500 are marked Cancelled (5.00%). Together, those statuses affect 9.85% of orders; the data does not establish their financial loss.
-4. **Maharashtra** leads shipping states by recorded sales at ₹2.96 Cr (18.97% of total sales).
-5. The 10 highest-selling products over the full dataset account for 90.85% of recorded sales, indicating substantial sales concentration in the top products.
+1. Across 10,000 orders, recorded sales total **₹15.58 Cr** and recorded profit totals **₹3.32 Cr**. That works out to about ₹15,579 in sales per order and a 21.29% recorded profit margin.
+2. **Electronics & Mobiles** brought in ₹12.36 Cr, or 79.32% of recorded sales, and ₹2.63 Cr in recorded profit. Sales are concentrated in this category, so its profit margin matters when considering more investment.
+3. 485 orders were marked Returned (4.85%) and 500 were marked Cancelled (5.00%). Together, those statuses apply to 9.85% of orders. The dataset has no refund or recovery amounts, so these counts do not show how much money was lost.
+4. **Maharashtra** had the highest recorded state sales at ₹2.96 Cr, about 18.97% of the total. Its sales lead is useful context, but profit and order outcomes should also be checked before drawing broader conclusions.
+5. The ten top-selling products account for 90.85% of recorded sales. This means sales rely heavily on a short list of products, making their availability important.
 
 ## Recommendations
 
-1. Review returned and cancelled orders by category, product, state, payment method, and fulfillment path; investigate the segments with the highest counts and rates before changing policy.
-2. Track category profit and margin alongside sales and units before increasing investment in the leading category.
-3. Protect availability for top-selling products while testing alternatives, then compare sales mix and recorded profit across years.
+1. Break down returned and cancelled orders by category, product, state, payment method, and fulfillment path. Investigate the segments with the highest rates before changing any policy.
+2. Before putting more investment into Electronics & Mobiles, compare its profit and margin with its large share of sales. This helps avoid making the decision on revenue alone.
+3. Keep the most popular products available while testing alternatives. Compare sales and profit across years to see whether the product mix can become less concentrated.
 
-The findings and recommendations are a data-backed draft. The submission guide requires the student's interpretation to reflect their own understanding, so review and rewrite these points in your own words before submitting.
+These findings and recommendations were drafted with AI assistance from the project data. Review them before submitting, make sure you can explain each point, and edit any interpretation that does not match your own understanding.
 
 ## How to use the dashboard
 
